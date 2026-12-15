@@ -1,0 +1,38 @@
+[package]
+name = "bioskiff"
+version = "0.6.0"
+edition = "2021"
+description = "A local-first bioinformatics workbench built with Rust and WebAssembly"
+license = "MIT"
+
+[dependencies]
+yew = { version = "0.21", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+gloo-file = { version = "0.3", features = ["futures"] }
+web-sys = { version = "0.3", features = [
+  "Blob",
+  "BlobPropertyBag",
+  "Document",
+  "Element",
+  "Event",
+  "File",
+  "FileList",
+  "HtmlAnchorElement",
+  "HtmlElement",
+  "HtmlInputElement",
+  "HtmlSelectElement",
+  "HtmlTextAreaElement",
+  "Url",
+  "Location",
+  "KeyboardEvent",
+  "EventTarget",
+  "Window"
+] }
+
+[profile.release]
+lto = true
+opt-level = "s"
+codegen-units = 1
+panic = "abort"

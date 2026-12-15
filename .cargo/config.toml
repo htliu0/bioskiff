@@ -1,0 +1,4 @@
+[build]
+# Cargo keeps build artifacts inside this project. Keep the project on E: to
+# avoid filling the system drive on Windows.
+target-dir = "target"
