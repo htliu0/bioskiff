@@ -60,7 +60,7 @@ pub fn app() -> Html {
     };
     use_effect_with((title,en), move |_| {
         if let Some(d) = web_sys::window().and_then(|w| w.document()) {
-            d.set_title(&if title.is_empty() { "BioSkiff v0.6".to_string() } else { format!("{} · BioSkiff v0.6", title) });
+            d.set_title(&if title.is_empty() { "BioSkiff v0.62".to_string() } else { format!("{} · BioSkiff v0.62", title) });
             if let Some(root) = d.document_element() {
                 let _ = root.set_attribute("lang", if en { "en" } else { "zh-CN" });
             }
@@ -69,8 +69,8 @@ pub fn app() -> Html {
     html! {
         <div class="shell">
             <header><div class="wrap bar">
-                <a class="brand" href="#/" aria-label="BioSkiff v0.6">
-                    <img src="assets/mark.svg" alt=""/><b>{"BioSkiff"}</b><span>{"v0.6"}</span>
+                <a class="brand" href="#/" aria-label="BioSkiff v0.62">
+                    <img src="assets/mark.svg" alt=""/><b>{"BioSkiff"}</b><span>{"v0.62"}</span>
                 </a>
                 <nav aria-label={tr(en,"主导航","Main navigation")}>
                     <a href="#/" class={if active.is_empty() {"active"} else {""}}>{tr(en,"首页","Home")}</a>
@@ -87,7 +87,7 @@ pub fn app() -> Html {
             <footer><div class="wrap foot">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v7c0 5 4 8 8 10 4-2 8-5 8-10V5Z M8 12l3 3 5-6"/></svg>
                 {tr(en,"数据仅在当前浏览器中处理","Your data stays in this browser")}</span>
-                <span>{"BioSkiff v0.6"}</span>
+                <span>{"BioSkiff v0.62"}</span>
             </div></footer>
         </div>
     }
@@ -122,7 +122,7 @@ fn home(props: &HomeProps) -> Html {
     html! {
         <div class="hero">
             <div class="hero-copy">
-                <div class="kicker"><i></i>{tr(en,"4 个模块 · 28 个工具","4 modules · 28 tools")}</div>
+                <div class="kicker"><i></i>{tr(en,"4 个模块 · 32 个工具","4 modules · 32 tools")}</div>
                 <h1>{tr(en,"生物信息学","Bioinformatics ")}<em>{tr(en,"工具箱","toolkit")}</em></h1>
                 <p>{tr(en,"点击图中的模块浏览工具，或直接搜索工具名称。","Select a module in the illustration or search for a tool.")}</p>
                 <div class="search-wrap">
@@ -149,8 +149,8 @@ fn home(props: &HomeProps) -> Html {
                 </div>
             </div>
             <div class="overview">
-                <img draggable="false" alt={tr(en,"BioSkiff 四个功能模块","BioSkiff modules")} src="assets/overview.png" width="1448" height="1086"/>
-                <svg class="map" viewBox="0 0 1448 1086" aria-label={tr(en,"按模块浏览","Browse by module")}>
+                <img draggable="false" alt={tr(en,"BioSkiff 四个功能模块","BioSkiff modules")} src="assets/overview.svg" width="1448" height="1086"/>
+                <svg class="map" viewBox="0 0 1448 1086" preserveAspectRatio="xMidYMid meet" aria-label={tr(en,"按模块浏览","Browse by module")}>
                     {for MODULES.iter().map(|m| html!{
                         <a class={m.id} href={m.link()} tabindex="0" aria-label={m.title(en)}>
                             <title>{m.title(en)}</title>

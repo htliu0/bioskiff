@@ -5,7 +5,7 @@ cd /d "%~dp0"
 set "CARGO_TARGET_DIR=%CD%\target"
 
 echo ==========================================
-echo             BioSkiff v0.6
+echo             BioSkiff v0.62
 echo ==========================================
 echo.
 echo Local development server: http://127.0.0.1:18080/

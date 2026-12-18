@@ -58,9 +58,9 @@ em{font-style:normal;color:#0278cd}
 .quick a,.mobile-list a{border:1px solid #e0e9f2;border-radius:11px;gap:10px;padding:12px 15px;min-height:50px;color:#224261;font-size:.95rem;font-weight:550;transition:.18s}
 .quick a img,.mobile-list img{width:24px;height:24px;flex:none}
 .quick a:hover,.mobile-list a:hover{border-color:var(--accent);background:var(--wash);color:var(--accent)}
-.overview{width:59.5%;position:relative;isolation:isolate;user-select:none;flex-shrink:0}
-.overview img{display:block;width:100%;height:auto}
-.map{position:absolute;inset:0;width:100%;height:100%}
+.overview{width:59.5%;position:relative;isolation:isolate;user-select:none;flex-shrink:0;aspect-ratio:1448 / 1086}
+.overview img{display:block;width:100%;height:100%;object-fit:contain}
+.map{position:absolute;inset:0;display:block;width:100%;height:100%}
 .map a{outline:none;cursor:pointer}
 .map path{stroke-width:5;stroke-linejoin:round;stroke:transparent;fill:transparent;pointer-events:all;transition:stroke .18s,fill-opacity .18s;fill-opacity:0}
 .map a:hover path,.map a:focus-visible path,.map a:active path{stroke:var(--accent);fill:var(--accent);fill-opacity:.07}

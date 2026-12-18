@@ -131,6 +131,7 @@ pub fn transform_fasta(input: &str, operation: &str) -> Result<String, String> {
             "rna_reverse_complement" => rna_reverse_complement(&record.sequence),
             "dna_to_rna" => dna_to_rna(&record.sequence),
             "rna_to_dna" => rna_to_dna(&record.sequence),
+            "translate" => translate_dna(&record.sequence),
             _ => return Err("Unknown sequence operation.".into()),
         };
 
@@ -143,6 +144,36 @@ pub fn transform_fasta(input: &str, operation: &str) -> Result<String, String> {
         }
     }
     Ok(output)
+}
+
+
+/// Translate a DNA or RNA sequence in reading frame 1.
+/// Incomplete trailing codons are ignored and unknown codons become `X`.
+pub fn translate_dna(sequence: &str) -> String {
+    let normalized: String = sequence.chars()
+        .filter(|c| !c.is_whitespace())
+        .map(|c| match c.to_ascii_uppercase() { 'U' => 'T', other => other })
+        .collect();
+    normalized.as_bytes().chunks(3)
+        .filter(|codon| codon.len() == 3)
+        .map(|codon| codon_to_amino_acid(codon))
+        .collect()
+}
+
+fn codon_to_amino_acid(codon: &[u8]) -> char {
+    let codon = std::str::from_utf8(codon).unwrap_or("");
+    match codon {
+        "TTT" | "TTC" => 'F', "TTA" | "TTG" | "CTT" | "CTC" | "CTA" | "CTG" => 'L',
+        "ATT" | "ATC" | "ATA" => 'I', "ATG" => 'M',
+        "GTT" | "GTC" | "GTA" | "GTG" => 'V', "TCT" | "TCC" | "TCA" | "TCG" | "AGT" | "AGC" => 'S',
+        "CCT" | "CCC" | "CCA" | "CCG" => 'P', "ACT" | "ACC" | "ACA" | "ACG" => 'T',
+        "GCT" | "GCC" | "GCA" | "GCG" => 'A', "TAT" | "TAC" => 'Y',
+        "TAA" | "TAG" | "TGA" => '*', "CAT" | "CAC" => 'H', "CAA" | "CAG" => 'Q',
+        "AAT" | "AAC" => 'N', "AAA" | "AAG" => 'K', "GAT" | "GAC" => 'D',
+        "GAA" | "GAG" => 'E', "TGT" | "TGC" => 'C', "TGG" => 'W',
+        "CGT" | "CGC" | "CGA" | "CGG" | "AGA" | "AGG" => 'R',
+        "GGT" | "GGC" | "GGA" | "GGG" => 'G', _ => 'X',
+    }
 }
 
 pub fn summarize_fasta(input: &str) -> Result<FastaSummary, String> {
@@ -312,5 +343,11 @@ mod tests {
     fn fasta_parser_reads_multiple_records() {
         let data = ">a\nATGC\n>b\nGGCC\n";
         assert_eq!(parse_fasta(data).unwrap().len(), 2);
+    }
+
+    #[test]
+    fn translates_standard_codons_and_ignores_partial_tail() {
+        assert_eq!(translate_dna("ATGGCCATTGTA"), "MAIV");
+        assert_eq!(translate_dna("ATGTAA"), "M*");
     }
 }

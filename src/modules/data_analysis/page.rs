@@ -3,7 +3,7 @@ use yew::prelude::*;
 
 use crate::catalog::Tool;
 use crate::components::download::download_text;
-use crate::core::statistics::{descriptive, one_way_anova, parse_numbers, pearson_correlation, welch_t_test};
+use crate::core::statistics::{descriptive, mean_confidence_interval, one_way_anova, parse_numbers, pearson_correlation, welch_t_test};
 use crate::i18n::tr;
 
 #[derive(Properties, PartialEq)]
@@ -40,6 +40,13 @@ fn calculate(id: &str, first: &str, second: &str, en: bool) -> Result<String,Str
             let r = pearson_correlation(&parse_numbers(first)?, &parse_numbers(second)?)?;
             Ok(format!("n = {}\nr = {:.6}\n{} = {}", r.n, r.r, p_label, probability(r.p_value)))
         }
+        "ci" => {
+            let interval = mean_confidence_interval(&parse_numbers(first)?)?;
+            Ok(format!("n = {}\n{} = {:.6}\n{} = [{:.6}, {:.6}]\n{}",
+                parse_numbers(first)?.len(), tr(en,"均值","Mean"), interval.mean,
+                tr(en,"95% 置信区间","95% confidence interval"), interval.lower, interval.upper,
+                tr(en,"使用双侧 t 临界值。","Uses a two-sided t critical value.")))
+        }
         "anova" => {
             let mut groups = Vec::new();
             let mut names = Vec::new();
@@ -67,6 +74,7 @@ pub fn page(props: &Props) -> Html {
         "anova" => ("Control: 4.8, 5.2, 4.5, 5.0, 4.9\nSalt_50: 7.1, 7.8, 7.4, 7.6, 7.2\nSalt_150: 10.2, 9.7, 10.8, 10.1, 10.5","",tr(en,"每行一组，格式为 组名: 数值","One group per line, e.g. A: 1, 2, 3"),""),
         "welch" => ("5.1, 5.4, 4.9, 5.2, 5.0","7.1, 7.4, 7.8, 7.2, 7.6",tr(en,"A 组","Group A"),tr(en,"B 组","Group B")),
         "pearson" => ("1, 2, 3, 4, 5, 6","2.1, 3.8, 5.9, 8.2, 9.7, 12.1","X","Y"),
+        "ci" => ("4.8, 5.2, 4.5, 5.0, 4.9, 5.1","",tr(en,"数值列表","Numeric values"),""),
         _ => ("4.8, 5.2, 4.5, 5.0, 4.9, 5.1","",tr(en,"数值列表","Numeric values"),""),
     };
     let a = use_state(|| one.to_string());
@@ -146,5 +154,6 @@ mod tests {
         assert!(calculate("welch","1 2 3","5 6 7",true).unwrap().contains("df = 4.0000"));
         assert!(calculate("pearson","1 2 3","2 4 6",true).unwrap().contains("r = 1.000000"));
         assert!(calculate("anova","A: 1 2 3\nB: 5 6 7","",true).unwrap().contains("F = 24.000000"));
+        assert!(calculate("ci","1 2 3 4 5","",true).unwrap().contains("95% confidence interval"));
     }
 }

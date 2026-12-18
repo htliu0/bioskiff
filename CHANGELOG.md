@@ -1,9 +1,23 @@
 # Changelog
 
+## BioSkiff v0.62
+
+- SVG layout fix: aligned the four panel cutouts, circular labels, and clickable regions using a shared center, removed artwork overlap, and kept the original 4:3 aspect ratio.
+
+- Renamed the release display name to BioSkiff v0.62 and set the Cargo package version to 0.6.2.
+- Replaced the large homepage PNG overview with the lightweight vector asset `assets/overview.svg`.
+- Kept the homepage as a module selector and the module pages as card galleries with separate tool workspaces.
+- Added DNA/RNA translation in reading frame 1 with standard codons and unknown-codon handling.
+- Added mean imputation for blank cells in a selected numeric table column.
+- Added a two-sided 95% confidence interval for a sample mean.
+- Added an automatic binned histogram with editable SVG export.
+- Expanded the catalog from 28 to 32 tools and added four preview cards, examples and hash routes.
+- Updated the offline edition, Windows checks, architecture notes and bilingual documentation.
+
 ## BioSkiff v0.6
 
 - Adopted the BioSkiff name and the original four-section homepage graphic.
-- Added clickable quadrants, clickable ring labels, four galleries and 28 individual tool URLs.
+- Added clickable quadrants, clickable ring labels, four galleries and individual tool URLs.
 - Added bilingual search, quick access, breadcrumbs and narrow-screen navigation.
 - Added matching FASTQ, protein, RNA, cleanup and proportion examples.
 - Added text report downloads, numeric scatter coordinates, labeled plot axes and small p-value formatting.
@@ -20,9 +34,3 @@
 - Added descriptive statistics, Welch independent t-test, Pearson correlation and one-way ANOVA.
 - Added SVG bar, line and scatter charts.
 - Added bilingual UI, local file import, local download and GitHub Pages workflow.
-
-## 0.5.0 build fixes
-
-- Fixed Yew `AttrValue` inference by passing translated static strings directly to `FileUpload.label`.
-- Removed unused `JsCast` imports reported by the compiler.
-- Removed unused visualization notice state; invalid numeric input is already reported by the dedicated validation branch.

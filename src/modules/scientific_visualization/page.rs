@@ -11,6 +11,9 @@ pub struct Props { pub english: bool, pub tool: Tool }
 
 fn render_plot(kind: &str, title: &str, labels: &str, raw: &str, en: bool) -> Result<String,String> {
     let values = parse_numbers(raw)?;
+    if kind == "histogram" {
+        return Ok(build_svg(&[], &values, kind, title));
+    }
     let mut fields: Vec<String> = labels.split([',','，','\n','\t']).map(|s|s.trim().to_string()).collect();
     if labels.trim().is_empty() { fields = (1..=values.len()).map(|i|i.to_string()).collect(); }
     if fields.len()!=values.len() || fields.iter().any(String::is_empty) {
@@ -24,8 +27,9 @@ pub fn page(props: &Props) -> Html {
     let en = props.english;
     let id = props.tool.id;
     let scatter = id=="scatter";
+    let histogram = id=="histogram";
     let title = use_state(|| "Expression response".to_string());
-    let x = use_state(|| if scatter { "0, 10, 30, 50, 90, 150".to_string() } else { "Control, Salt 50 mM, Salt 150 mM, Recovery".to_string() });
+    let x = use_state(|| if scatter { "0, 10, 30, 50, 90, 150".to_string() } else if histogram { String::new() } else { "Control, Salt 50 mM, Salt 150 mM, Recovery".to_string() });
     let y = use_state(|| if scatter { "4.8, 5.2, 5.1, 7.4, 6.6, 10.2".to_string() } else { "4.8, 7.4, 10.2, 6.1".to_string() });
     let edit = |state: UseStateHandle<String>| Callback::from(move |e: InputEvent| {
         state.set(e.target_unchecked_into::<HtmlTextAreaElement>().value());
@@ -72,5 +76,6 @@ mod tests {
             assert!(svg.contains(element));
         }
         assert!(render_plot("line","Demo","a,b","1",false).is_err());
+        assert!(render_plot("histogram","Demo","","1,2,2,3,5",true).unwrap().contains("rect"));
     }
 }

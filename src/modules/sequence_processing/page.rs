@@ -123,6 +123,7 @@ mod tests {
             assert!(!result.is_empty());
             if t.id == "fastq" { assert!(result.contains("Q30 = 50.00%")); }
             if t.id == "fasta" { assert!(result.contains("N50 = 25")); }
+            if t.id == "translate" { assert!(result.contains("M")); }
         }
     }
 }

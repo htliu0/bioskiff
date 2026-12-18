@@ -31,8 +31,9 @@ fn prepare(id: &str, raw: &str, col: usize) -> Result<Table, String> {
         "drop_missing" => Ok(table.drop_missing_rows()),
         "deduplicate" => Ok(table.remove_duplicate_rows()),
         "transpose" => Ok(table.transpose()),
+        "fill_missing" => table.fill_missing_numeric_mean(col),
         "preview" => Ok(table),
-        _ => transform_column(&table,col,TransformKind::from_key(id).ok_or("Unknown transformation")?),
+        _ => transform_column(&table,col,TransformKind::from_key(id).ok_or_else(|| "Unknown transformation".to_string())?),
     }
 }
 
@@ -41,7 +42,7 @@ pub fn page(props: &Props) -> Html {
     let en = props.english;
     let id = props.tool.id;
     let live = id=="preview";
-    let transform = TransformKind::from_key(id).is_some();
+    let transform = TransformKind::from_key(id).is_some() || id == "fill_missing";
     let sample = match id {
         "drop_missing"|"deduplicate" => include_str!("../../../examples/cleanup.csv"),
         "arcsine" => include_str!("../../../examples/proportions.csv"),
@@ -105,7 +106,11 @@ pub fn page(props: &Props) -> Html {
                             })}
                         </select>
                     </label>
-                    <p class="caption">{tr(en,"转换结果将追加为新列。","Transformed values are appended as a new column.")}</p>
+                    <p class="caption">{if id == "fill_missing" {
+                        tr(en,"空白数值将替换为所选列的观测均值。","Blank numeric cells are replaced with the observed column mean.")
+                    } else {
+                        tr(en,"转换结果将追加为新列。","Transformed values are appended as a new column.")
+                    }}</p>
                 }
                 <div class="actions">
                     <button onclick={reset}>{tr(en,"载入示例","Example")}</button>
@@ -141,6 +146,7 @@ mod tests {
                 "preview" => assert_eq!(table.rows.len(), 4),
                 "transpose" => assert_eq!(table.headers.len(), 5),
                 "deduplicate" | "drop_missing" => assert_eq!(table.rows.len(), 3),
+                "fill_missing" => assert_eq!(table.rows[3][1], "0.43333333"),
                 _ => assert_eq!(table.headers.len(), 3),
             }
         }

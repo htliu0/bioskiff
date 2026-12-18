@@ -67,6 +67,42 @@ pub fn descriptive(values: &[f64]) -> Result<DescriptiveStats, String> {
     })
 }
 
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ConfidenceInterval {
+    pub mean: f64,
+    pub lower: f64,
+    pub upper: f64,
+    pub confidence: f64,
+}
+
+/// A two-sided 95% confidence interval for a sample mean.
+/// Critical values are tabulated through 30 degrees of freedom and use the
+/// normal limit for larger samples.
+pub fn mean_confidence_interval(values: &[f64]) -> Result<ConfidenceInterval, String> {
+    if values.len() < 2 {
+        return Err("A confidence interval requires at least two observations.".into());
+    }
+    let summary = descriptive(values)?;
+    let critical = t_critical_95(values.len() - 1);
+    let margin = critical * summary.se;
+    Ok(ConfidenceInterval {
+        mean: summary.mean,
+        lower: summary.mean - margin,
+        upper: summary.mean + margin,
+        confidence: 0.95,
+    })
+}
+
+fn t_critical_95(df: usize) -> f64 {
+    const VALUES: [f64; 30] = [
+        12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,
+        2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,
+        2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042,
+    ];
+    VALUES.get(df.saturating_sub(1)).copied().unwrap_or(1.960)
+}
+
 pub fn welch_t_test(a: &[f64], b: &[f64]) -> Result<TestResult, String> {
     if a.len() < 2 || b.len() < 2 {
         return Err("Welch's t-test requires at least two observations in each group.".into());
@@ -235,5 +271,12 @@ mod tests {
     fn perfect_correlation_is_one() {
         let result = pearson_correlation(&[1.0, 2.0, 3.0], &[2.0, 4.0, 6.0]).unwrap();
         assert!((result.r - 1.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn confidence_interval_contains_the_sample_mean() {
+        let result = mean_confidence_interval(&[1.0, 2.0, 3.0, 4.0, 5.0]).unwrap();
+        assert!(result.lower < result.mean && result.mean < result.upper);
+        assert!((result.mean - 3.0).abs() < 1e-12);
     }
 }

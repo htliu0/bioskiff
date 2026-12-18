@@ -1,6 +1,6 @@
 [package]
 name = "bioskiff"
-version = "0.6.0"
+version = "0.6.2"
 edition = "2021"
 description = "A local-first bioinformatics workbench built with Rust and WebAssembly"
 license = "MIT"

@@ -47,7 +47,7 @@ pub static MODULES: &[Module] = &[
     Module {
         id: "sequence", title: ["序列处理","Sequence Processing"],
         summary: ["DNA、RNA 与蛋白质序列的统计和转换。","Inspect and transform DNA, RNA and protein sequences."],
-        path: "M107 44 H650 Q711 44 711 105 V283 A237 237 0 0 0 490 514 H106 Q47 514 47 454 V104 Q47 44 107 44Z",
+        path: "M106 44 H651 Q710 44 710 103 V200.3 A330 330 0 0 0 394.39 514 H106 Q47 514 47 455 V103 Q47 44 106 44Z M412.41 514 A312 312 0 0 1 710 218.31 L710 302.43 A228 228 0 0 0 496.56 514Z",
         tools: &[
             Tool { id: "fasta", title: ["FASTA 统计","FASTA summary"],
                    summary: ["统计序列数、总长度、N50 和 GC 含量。","Calculate sequence lengths, N50 and GC content."] },
@@ -69,12 +69,14 @@ pub static MODULES: &[Module] = &[
                    summary: ["将胸腺嘧啶 T 替换为尿嘧啶 U。","Replace thymine (T) with uracil (U)."] },
             Tool { id: "rna_to_dna", title: ["RNA 转 DNA","RNA to DNA"],
                    summary: ["将尿嘧啶 U 替换为胸腺嘧啶 T。","Replace uracil (U) with thymine (T)."] },
+            Tool { id: "translate", title: ["DNA 翻译","DNA translation"],
+                   summary: ["按阅读框 1 将 DNA 或 RNA 翻译为蛋白质序列。","Translate DNA or RNA into a protein sequence in frame 1."] },
         ],
     },
     Module {
         id: "preparation", title: ["数据整理与预处理","Data Preparation"],
         summary: ["预览、清洗和转换 CSV、TSV 或 TXT 表格。","Inspect, clean and transform CSV, TSV or TXT tables."],
-        path: "M739 105 Q739 44 799 44 H1343 Q1402 44 1402 104 V454 Q1402 514 1343 514 H947 A237 237 0 0 0 739 283Z",
+        path: "M797 44 H1342 Q1401 44 1401 103 V455 Q1401 514 1342 514 H1053.61 A330 330 0 0 0 738 200.3 V103 Q738 44 797 44Z M738 218.31 A312 312 0 0 1 1035.59 514 L951.44 514 A228 228 0 0 0 738 302.43Z",
         tools: &[
             Tool { id: "preview", title: ["表格预览","Table preview"],
                    summary: ["查看表头、行列数和前 8 行数据。","Inspect headers, dimensions and the first eight rows."] },
@@ -98,12 +100,14 @@ pub static MODULES: &[Module] = &[
                    summary: ["按样本均值和样本标准差进行标准化。","Center by the mean and divide by the sample SD."] },
             Tool { id: "minmax", title: ["Min-Max 归一化","Min-Max scaling"],
                    summary: ["将一列数值线性缩放到 0 至 1。","Rescale a numeric column to the interval [0, 1]."] },
+            Tool { id: "fill_missing", title: ["均值填补缺失值","Mean imputation"],
+                   summary: ["用所选数值列的观测均值填补空白单元格。","Fill blank cells with the observed mean of a numeric column."] },
         ],
     },
     Module {
         id: "analysis", title: ["数据分析","Data Analysis"],
         summary: ["描述样本分布，比较组间差异或分析变量相关性。","Summarize samples, compare groups and test correlations."],
-        path: "M107 547 H490 A237 237 0 0 0 711 755 V977 Q711 1036 651 1036 H107 Q46 1036 46 977 V608 Q46 547 107 547Z",
+        path: "M106 546 H394.39 A330 330 0 0 0 710 859.7 V977 Q710 1036 651 1036 H106 Q47 1036 47 977 V605 Q47 546 106 546Z M710 841.69 A312 312 0 0 1 412.41 546 L496.56 546 A228 228 0 0 0 710 757.57Z",
         tools: &[
             Tool { id: "descriptive", title: ["描述性统计","Descriptive statistics"],
                    summary: ["计算均值、中位数、标准差、标准误和极值。","Calculate mean, median, SD, SE and range."] },
@@ -113,12 +117,14 @@ pub static MODULES: &[Module] = &[
                    summary: ["计算配对数据的相关系数和双侧 p 值。","Measure linear correlation and its two-sided p-value."] },
             Tool { id: "anova", title: ["单因素方差分析","One-way ANOVA"],
                    summary: ["比较多个组的均值，输出 F 统计量和 p 值。","Compare group means using the F statistic and p-value."] },
+            Tool { id: "ci", title: ["均值 95% 置信区间","95% mean confidence interval"],
+                   summary: ["根据样本标准误和 t 临界值估计均值区间。","Estimate a mean interval using the sample SE and t critical value."] },
         ],
     },
     Module {
         id: "visualization", title: ["科研可视化","Scientific Visualization"],
         summary: ["调整图形和数据，实时预览并导出可编辑的 SVG。","Edit your data, preview the plot and export an editable SVG."],
-        path: "M947 547 H1342 Q1402 547 1402 607 V976 Q1402 1036 1342 1036 H799 Q739 1036 739 976 V755 A237 237 0 0 0 947 547Z",
+        path: "M1053.61 546 H1342 Q1401 546 1401 605 V977 Q1401 1036 1342 1036 H797 Q738 1036 738 977 V859.7 A330 330 0 0 0 1053.61 546Z M1035.59 546 A312 312 0 0 1 738 841.69 L738 757.57 A228 228 0 0 0 951.44 546Z",
         tools: &[
             Tool { id: "bar", title: ["柱状图","Bar plot"],
                    summary: ["用柱高比较不同类别的数值。","Compare values across categories using bars."] },
@@ -126,6 +132,8 @@ pub static MODULES: &[Module] = &[
                    summary: ["按数据顺序连接各点，观察变化趋势。","Show a trend across ordered observations."] },
             Tool { id: "scatter", title: ["散点图","Scatter plot"],
                    summary: ["按横纵坐标展示每组观测值。","Plot observations with numeric X and Y coordinates."] },
+            Tool { id: "histogram", title: ["直方图","Histogram"],
+                   summary: ["按数据范围自动分箱，观察数值分布。","Bin numeric values automatically to inspect their distribution."] },
         ],
     },
 ];
@@ -162,7 +170,7 @@ mod tests {
                 assert!(Route::parse(&m.tool_link(t)) == Route::Tool(m, t));
             }
         }
-        assert_eq!(ids.len(), 28);
+        assert_eq!(ids.len(), 32);
         assert!(Route::parse("#/bad") == Route::Home);
         assert!(Route::parse("#/analysis/bar") == Route::Gallery(&MODULES[2]));
     }

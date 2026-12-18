@@ -144,6 +144,37 @@ impl Table {
         Self { headers: self.headers.clone(), rows }
     }
 
+
+    /// Fill blank cells in one numeric column with that column's observed mean.
+    pub fn fill_missing_numeric_mean(&self, column: usize) -> Result<Self, String> {
+        if column >= self.headers.len() {
+            return Err("Please select a valid numeric column.".into());
+        }
+        let mut values = Vec::new();
+        for (index, row) in self.rows.iter().enumerate() {
+            let value = row.get(column).map(|s| s.trim()).unwrap_or("");
+            if !value.is_empty() {
+                let parsed = value.parse::<f64>()
+                    .map_err(|_| format!("Row {} contains a non-numeric value.", index + 2))?;
+                if !parsed.is_finite() {
+                    return Err(format!("Row {} contains a non-finite value.", index + 2));
+                }
+                values.push(parsed);
+            }
+        }
+        if values.is_empty() {
+            return Err("The selected column has no observed numeric values.".into());
+        }
+        let mean = values.iter().sum::<f64>() / values.len() as f64;
+        let mut output = self.clone();
+        for row in &mut output.rows {
+            if row[column].trim().is_empty() {
+                row[column] = format!("{:.8}", mean);
+            }
+        }
+        Ok(output)
+    }
+
     pub fn remove_duplicate_rows(&self) -> Self {
         let mut seen = HashSet::new();
         let rows = self.rows.iter()
@@ -271,5 +302,12 @@ mod tests {
         let out = transform_column(&table, 1, TransformKind::Log2).unwrap();
         assert_eq!(out.headers.len(), 3);
         assert_eq!(out.rows.len(), 2);
+    }
+
+    #[test]
+    fn fills_missing_numeric_cells_with_the_observed_mean() {
+        let table = parse_auto("id,value\na,2\nb,\nc,4\n").unwrap();
+        let out = table.fill_missing_numeric_mean(1).unwrap();
+        assert_eq!(out.rows[1][1], "3.00000000");
     }
 }

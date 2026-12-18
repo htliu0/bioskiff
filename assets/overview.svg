@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1448 1086" width="1448" height="1086" role="img" aria-labelledby="overview-title overview-desc">
+<title id="overview-title">BioSkiff – four bioinformatics modules</title>
+<desc id="overview-desc">Sequence Processing, Data Preparation, Data Analysis and Scientific Visualization surround the BioSkiff logo.</desc>
+<defs>
+  <radialGradient id="disc" cx=".42" cy=".32" r=".8"><stop stop-color="#fff"/><stop offset="1" stop-color="#dceafa"/></radialGradient>
+  <linearGradient id="dna" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20d0dc"/><stop offset=".55" stop-color="#059fdc"/><stop offset="1" stop-color="#58d8e9"/></linearGradient>
+  <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3efff"/></linearGradient>
+  <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19d2c8"/><stop offset="1" stop-color="#039fa9"/></linearGradient>
+  <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb14c" stop-opacity=".60"/><stop offset="1" stop-color="#fff1d9" stop-opacity=".15"/></linearGradient>
+  <linearGradient id="plotBar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fc83af"/><stop offset="1" stop-color="#b48ce6"/></linearGradient>
+  <linearGradient id="boat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#04cfc1"/><stop offset="1" stop-color="#0588e7"/></linearGradient>
+  <linearGradient id="wave"><stop stop-color="#04d6ed"/><stop offset="1" stop-color="#036cec"/></linearGradient>
+
+<linearGradient id="sequence-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3fdff"/><stop offset="1" stop-color="#cbeef6"/></linearGradient>
+<linearGradient id="sequence-ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#baf2fa"/><stop offset="1" stop-color="#76d7ed"/></linearGradient>
+<path id="sequence-label" d="M455.66 511.24 A269 269 0 0 1 705.24 261.66"/>
+<clipPath id="sequence-clip"><path d="M106 44 H651 Q710 44 710 103 V200.3 A330 330 0 0 0 394.39 514 H106 Q47 514 47 455 V103 Q47 44 106 44Z"/></clipPath>
+<linearGradient id="preparation-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f8ff"/><stop offset="1" stop-color="#d3e5fb"/></linearGradient>
+<linearGradient id="preparation-ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5eaff"/><stop offset="1" stop-color="#8fc3f7"/></linearGradient>
+<path id="preparation-label" d="M742.76 261.66 A269 269 0 0 1 992.34 511.24"/>
+<clipPath id="preparation-clip"><path d="M797 44 H1342 Q1401 44 1401 103 V455 Q1401 514 1342 514 H1053.61 A330 330 0 0 0 738 200.3 V103 Q738 44 797 44Z"/></clipPath>
+<linearGradient id="analysis-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#ffead4"/></linearGradient>
+<linearGradient id="analysis-ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d7"/><stop offset="1" stop-color="#ffcc96"/></linearGradient>
+<path id="analysis-label" d="M434.71 550.23 A290 290 0 0 0 703.77 819.29"/>
+<clipPath id="analysis-clip"><path d="M106 546 H394.39 A330 330 0 0 0 710 859.7 V977 Q710 1036 651 1036 H106 Q47 1036 47 977 V605 Q47 546 106 546Z"/></clipPath>
+<linearGradient id="visualization-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5fa"/><stop offset="1" stop-color="#fbddec"/></linearGradient>
+<linearGradient id="visualization-ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5f0"/><stop offset="1" stop-color="#ffc4df"/></linearGradient>
+<path id="visualization-label" d="M744.23 819.29 A290 290 0 0 0 1013.29 550.23"/>
+<clipPath id="visualization-clip"><path d="M1053.61 546 H1342 Q1401 546 1401 605 V977 Q1401 1036 1342 1036 H797 Q738 1036 738 977 V859.7 A330 330 0 0 0 1053.61 546Z"/></clipPath>
+</defs>
+<rect width="1448" height="1086" fill="#fff"/>
+<g id="sequence-panel"><path d="M106 44 H651 Q710 44 710 103 V200.3 A330 330 0 0 0 394.39 514 H106 Q47 514 47 455 V103 Q47 44 106 44Z" transform="translate(0 7)" fill="#b5c6d6" opacity=".24"/><path d="M106 44 H651 Q710 44 710 103 V200.3 A330 330 0 0 0 394.39 514 H106 Q47 514 47 455 V103 Q47 44 106 44Z" fill="url(#sequence-bg)" stroke="#90d9e8" stroke-width="1.8"/></g>
+<g id="preparation-panel"><path d="M797 44 H1342 Q1401 44 1401 103 V455 Q1401 514 1342 514 H1053.61 A330 330 0 0 0 738 200.3 V103 Q738 44 797 44Z" transform="translate(0 7)" fill="#b5c6d6" opacity=".24"/><path d="M797 44 H1342 Q1401 44 1401 103 V455 Q1401 514 1342 514 H1053.61 A330 330 0 0 0 738 200.3 V103 Q738 44 797 44Z" fill="url(#preparation-bg)" stroke="#a4c8fa" stroke-width="1.8"/></g>
+<g id="analysis-panel"><path d="M106 546 H394.39 A330 330 0 0 0 710 859.7 V977 Q710 1036 651 1036 H106 Q47 1036 47 977 V605 Q47 546 106 546Z" transform="translate(0 7)" fill="#b5c6d6" opacity=".24"/><path d="M106 546 H394.39 A330 330 0 0 0 710 859.7 V977 Q710 1036 651 1036 H106 Q47 1036 47 977 V605 Q47 546 106 546Z" fill="url(#analysis-bg)" stroke="#eec9a5" stroke-width="1.8"/></g>
+<g id="visualization-panel"><path d="M1053.61 546 H1342 Q1401 546 1401 605 V977 Q1401 1036 1342 1036 H797 Q738 1036 738 977 V859.7 A330 330 0 0 0 1053.61 546Z" transform="translate(0 7)" fill="#b5c6d6" opacity=".24"/><path d="M1053.61 546 H1342 Q1401 546 1401 605 V977 Q1401 1036 1342 1036 H797 Q738 1036 738 977 V859.7 A330 330 0 0 0 1053.61 546Z" fill="url(#visualization-bg)" stroke="#edb7d3" stroke-width="1.8"/></g>
+<path d="M35 220C180 90 205 300 420 180S650 115 730 110V44H35Z" fill="#8bdced" opacity=".24" clip-path="url(#sequence-clip)"/>
+<path d="M790 197C960 90 980 175 1180 115S1330 115 1420 72V44H790Z" fill="#a9cef7" opacity=".24" clip-path="url(#preparation-clip)"/>
+<path d="M280 1036C430 885 535 1000 718 884V1060H280Z" fill="#ffd6ac" opacity=".24" clip-path="url(#analysis-clip)"/>
+<path d="M1010 1036C1190 950 1250 1010 1420 870V1050H1010Z" fill="#fac2db" opacity=".24" clip-path="url(#visualization-clip)"/>
+<g id="sequence-art" stroke-linecap="round">
+<path d="M95 154 C155 203 179 77 239 113 S315 224 380 105" stroke="#bceef5" stroke-width="18" fill="none"/>
+<path d="M95 190 C155 119 179 228 239 156 S315 79 380 144" stroke="#c1f0f7" stroke-width="18" fill="none"/>
+<g stroke="#0c9ed1" stroke-width="6"><path d="M125 178V151M151 147V177M177 130V195M203 120V186M229 110V166M255 129V137M281 163V111M307 183V104M333 178V113M359 148V131"/></g>
+<path d="M95 154 C155 203 179 77 239 113 S315 224 380 105" stroke="url(#dna)" stroke-width="13" fill="none"/>
+<path d="M95 190 C155 119 179 228 239 156 S315 79 380 144" stroke="#35cae8" stroke-width="13" fill="none"/>
+<g fill="#6b78cd" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" letter-spacing="2"><text x="405" y="119">ATGCGT...</text><text x="405" y="151">TTCGAA...</text><text x="405" y="183">GGATCC...</text></g>
+</g>
+<g id="preparation-art">
+<rect x="1004" y="75" width="257" height="150" rx="18" fill="#b0d1f6" opacity=".55" transform="translate(5 6)"/>
+<rect x="1004" y="75" width="257" height="150" rx="18" fill="url(#table)" stroke="#1488e2" stroke-width="2.5"/>
+<rect x="1020" y="88" width="225" height="119" rx="7" fill="#fff" stroke="#269feb" stroke-width="2"/>
+<path d="M1020 113V95Q1020 88 1027 88H1238Q1245 88 1245 95V113Z" fill="#168be4"/>
+<path d="M1020 113H1245M1020 144H1245M1020 175H1245M1076 88V207M1132 88V207M1188 88V207" stroke="#168be4" stroke-width="2" fill="none"/>
+<rect x="1224" y="155" width="97" height="82" rx="15" fill="#a5cee4" opacity=".6" transform="translate(3 6)"/>
+<rect x="1224" y="155" width="97" height="82" rx="15" fill="url(#badge)" stroke="#fff" stroke-width="2"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#fff"><text x="1272.5" y="190">CSV</text><text x="1272.5" y="222">TSV</text></g>
+</g>
+<g id="analysis-art">
+<g fill="#f9c78b" opacity=".75"><rect x="85" y="682" width="22" height="75" rx="4"/><rect x="119" y="632" width="22" height="125" rx="4"/><rect x="153" y="665" width="22" height="92" rx="4"/><rect x="187" y="642" width="22" height="115" rx="4"/><rect x="221" y="610" width="22" height="147" rx="4"/></g>
+<path d="M89 757 C137 755 172 745 195 706 S237 650 258 649 C291 648 312 711 338 735 S384 754 413 757Z" fill="url(#curveFill)"/>
+<path d="M89 757 C137 755 172 745 195 706 S237 650 258 649 C291 648 312 711 338 735 S384 754 413 757" fill="none" stroke="#f28a13" stroke-width="4"/>
+<path d="M258 652V757" stroke="#e47e17" stroke-width="2.7" stroke-dasharray="10 7"/>
+<path d="M84 758H415" stroke="#3d4651" stroke-width="3"/>
+<rect x="304" y="598" width="90" height="82" rx="13" fill="#ffe2be"/><text x="349" y="659" font-family="Arial, Liberation Sans, sans-serif" font-size="65" font-weight="700" text-anchor="middle" fill="#c67510">Σ</text>
+</g>
+<g id="visualization-art">
+<path d="M1058 590V754H1342M1052 603L1058 590 1064 603M1330 747L1342 754 1330 761" stroke="#5549bd" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="url(#plotBar)"><rect x="1080" y="715" width="28" height="30" rx="3"/><rect x="1120" y="698" width="28" height="47" rx="3"/><rect x="1160" y="677" width="28" height="68" rx="3"/><rect x="1200" y="650" width="28" height="95" rx="3"/></g>
+<path d="M1084 702L1129 670 1171 650 1213 620" fill="none" stroke="#5c4ac5" stroke-width="4"/>
+<g fill="#fff" stroke="#5c4ac5" stroke-width="4"><circle cx="1129" cy="670" r="9"/><circle cx="1171" cy="650" r="9"/><circle cx="1213" cy="620" r="9"/></g>
+<rect x="1246" y="592" width="104" height="104" rx="12" fill="#e8e0ff" opacity=".5" transform="translate(4 5)"/><rect x="1246" y="592" width="104" height="104" rx="12" fill="#fcfaff" stroke="#c3aaf4" stroke-width="2.5"/>
+<circle cx="1323" cy="618" r="11" fill="#ad91eb"/><path d="M1254 682L1279 640Q1284 634 1291 642L1302 656 1316 644Q1320 640 1325 646L1341 674V687H1254Z" fill="#b8a1ef"/>
+</g>
+<g id="sequence-features" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#17283a">
+<circle cx="109" cy="294" r="15" fill="#bff0fa"/><path d="M102 294l5 5 10-12" fill="none" stroke="#009ddb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="302">FASTA / FASTQ tools</text>
+<circle cx="109" cy="337" r="15" fill="#bff0fa"/><path d="M102 337l5 5 10-12" fill="none" stroke="#009ddb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="345">Reverse / Complement</text>
+<circle cx="109" cy="380" r="15" fill="#bff0fa"/><path d="M102 380l5 5 10-12" fill="none" stroke="#009ddb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="388">DNA / RNA / Protein</text>
+<circle cx="109" cy="423" r="15" fill="#bff0fa"/><path d="M102 423l5 5 10-12" fill="none" stroke="#009ddb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="431">Q20 / Q30 summary</text>
+</g>
+<g id="preparation-features" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#17283a">
+<circle cx="1053" cy="294" r="15" fill="#c7e6fc"/><path d="M1046 294l5 5 10-12" fill="none" stroke="#168dde" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1082" y="302">CSV / TSV import</text>
+<circle cx="1053" cy="337" r="15" fill="#c7e6fc"/><path d="M1046 337l5 5 10-12" fill="none" stroke="#168dde" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1082" y="345">Preview &amp; cleanup</text>
+<circle cx="1053" cy="380" r="15" fill="#c7e6fc"/><path d="M1046 380l5 5 10-12" fill="none" stroke="#168dde" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1082" y="388">Deduplicate / transpose</text>
+<circle cx="1053" cy="423" r="15" fill="#c7e6fc"/><path d="M1046 423l5 5 10-12" fill="none" stroke="#168dde" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1082" y="431">Log / Z-score transform</text>
+</g>
+<g id="analysis-features" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#17283a">
+<circle cx="109" cy="839" r="15" fill="#ffead0"/><path d="M102 839l5 5 10-12" fill="none" stroke="#ef8812" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="847">Descriptive statistics</text>
+<circle cx="109" cy="882" r="15" fill="#ffead0"/><path d="M102 882l5 5 10-12" fill="none" stroke="#ef8812" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="890">Welch t-test</text>
+<circle cx="109" cy="925" r="15" fill="#ffead0"/><path d="M102 925l5 5 10-12" fill="none" stroke="#ef8812" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="933">Correlation analysis</text>
+<circle cx="109" cy="968" r="15" fill="#ffead0"/><path d="M102 968l5 5 10-12" fill="none" stroke="#ef8812" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="138" y="976">One-way ANOVA</text>
+</g>
+<g id="visualization-features" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#17283a">
+<circle cx="972" cy="839" r="15" fill="#fbd5e8"/><path d="M965 839l5 5 10-12" fill="none" stroke="#df4f98" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1001" y="847">Bar / Line / Scatter</text>
+<circle cx="972" cy="882" r="15" fill="#fbd5e8"/><path d="M965 882l5 5 10-12" fill="none" stroke="#df4f98" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1001" y="890">SVG export</text>
+<circle cx="972" cy="925" r="15" fill="#fbd5e8"/><path d="M965 925l5 5 10-12" fill="none" stroke="#df4f98" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1001" y="933">Figure-ready output</text>
+<circle cx="972" cy="968" r="15" fill="#fbd5e8"/><path d="M965 968l5 5 10-12" fill="none" stroke="#df4f98" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="1001" y="976">Histogram</text>
+</g>
+<path id="sequence-segment" d="M412.41 514 A312 312 0 0 1 710 218.31 L710 302.43 A228 228 0 0 0 496.56 514Z" fill="url(#sequence-ring)" stroke="#65cee4" stroke-width="1.4"/>
+<path id="preparation-segment" d="M738 218.31 A312 312 0 0 1 1035.59 514 L951.44 514 A228 228 0 0 0 738 302.43Z" fill="url(#preparation-ring)" stroke="#8fc2f5" stroke-width="1.4"/>
+<path id="analysis-segment" d="M710 841.69 A312 312 0 0 1 412.41 546 L496.56 546 A228 228 0 0 0 710 757.57Z" fill="url(#analysis-ring)" stroke="#f4cb9c" stroke-width="1.4"/>
+<path id="visualization-segment" d="M1035.59 546 A312 312 0 0 1 738 841.69 L738 757.57 A228 228 0 0 0 951.44 546Z" fill="url(#visualization-ring)" stroke="#f1a9cc" stroke-width="1.4"/>
+<text id="sequence-title" fill="#0a2947" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle"><textPath href="#sequence-label" xlink:href="#sequence-label" startOffset="50%">Sequence Processing</textPath></text>
+<text id="preparation-title" fill="#0a2947" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle"><textPath href="#preparation-label" xlink:href="#preparation-label" startOffset="50%">Data Preparation</textPath></text>
+<text id="analysis-title" fill="#0a2947" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle"><textPath href="#analysis-label" xlink:href="#analysis-label" startOffset="50%">Data Analysis</textPath></text>
+<text id="visualization-title" fill="#0a2947" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle"><textPath href="#visualization-label" xlink:href="#visualization-label" startOffset="50%">Scientific Visualization</textPath></text>
+<circle cx="724" cy="537" r="228" fill="#adbed0" opacity=".32"/><circle cx="724" cy="530" r="228" fill="url(#disc)" stroke="#fff" stroke-width="5"/>
+<g id="brand-mark" transform="translate(543 355) scale(3.05)"><path fill="#57bf2b" d="M72 21Q69 13 81 9T94 1Q93 22 74 22L87 11Z"/>
+<g stroke="url(#boat)" fill="none" stroke-width="3.5" stroke-linecap="round"><path d="M47 42C53 16 73 33 89 20Q85 47 57 45"/><path d="m56 35 4 6m2-10 6 9m1-10 5 7m2-7 3 4"/></g>
+<circle fill="#00cbb7" cx="46" cy="45" r="2.7"/>
+<path fill="url(#wave)" d="M14 44Q56 55 103 39L91 51Q80 61 58 54Q49 51 28 54Z"/>
+<path fill="url(#wave)" d="M0 63Q19 49 55 60T105 61Q88 66 68 62Q33 51 0 63"/>
+<path fill="#53def3" d="M16 62Q28 58 42 61L64 67Q52 70 37 65Q27 61 16 62"/>
+</g>
+<text id="brand-name" x="724" y="640" text-anchor="middle" fill="#09284e" font-family="Arial, Liberation Sans, sans-serif" font-weight="800" font-size="86" letter-spacing="-2">BioSkiff</text>
+</svg>
